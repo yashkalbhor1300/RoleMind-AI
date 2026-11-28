@@ -1,0 +1,17 @@
+
+fastapi
+uvicorn[standard]
+streamlit
+requests
+python-dotenv
+pydantic
+sqlalchemy
+langchain
+langchain-core
+langchain-groq
+langgraph
+langgraph-checkpoint-sqlite
+aiosqlite
+sqlite-vec
+langchain-tavily
+tavily-python

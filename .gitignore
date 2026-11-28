@@ -1,0 +1,19 @@
+
+# Environment and secrets
+.env
+.env.*
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# SQLite databases and temporary files
+data/*.db
+data/*.sqlite
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite-wal
+data/*.sqlite-shm
