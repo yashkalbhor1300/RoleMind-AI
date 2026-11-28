@@ -2,6 +2,20 @@
 
 An AI-powered agentic chatbot built with Python, LangGraph, Groq LLMs, and Tavily. RoleMind AI can answer questions, perform calculations, retrieve current date and time, search the web, and maintain conversation memory across sessions.
 
+## Application Preview
+
+### Home Screen
+![RoleMind AI Home](screenshots/home.png)
+
+### Chat Interface
+![RoleMind AI Chat](screenshots/chat.png)
+
+### Features
+![RoleMind AI Features](screenshots/features.png)
+
+### API Documentation
+![RoleMind AI API Docs](screenshots/api-docs.png)
+
 ## Features
 
 - **LLM-powered conversations:** Uses Groq-hosted language models for intelligent responses.
