@@ -1,39 +1,38 @@
-
 # RoleMind AI – Agentic AI Chatbot Platform
 
-RoleMind AI is an intelligent AI chatbot platform powered by Large Language Models (LLMs), LangChain, and LangGraph. It combines conversational memory, tool-based reasoning, web search, and persistent chat history in one application.
+An AI-powered agentic chatbot built with Python, LangGraph, Groq LLMs, and Tavily. RoleMind AI can answer questions, perform calculations, retrieve current date and time, search the web, and maintain conversation memory across sessions.
 
 ## Features
 
-- **AI Chatbot:** Powered by Groq LLM inference.
-- **Agentic AI:** Uses LangGraph to coordinate AI tools.
-- **Conversation Memory:** Maintains context across messages and backend restarts.
-- **Calculator:** Performs mathematical calculations.
-- **Date & Time:** Provides date and time information.
-- **Web Search:** Retrieves information using Tavily.
-- **Persistent Chat History:** Stores conversations and messages in SQLite.
-- **Conversation Management:** Create, switch, and delete conversations.
-- **REST API:** Backend powered by FastAPI.
-- **Interactive UI:** Chat interface built with Streamlit.
+- **LLM-powered conversations:** Uses Groq-hosted language models for intelligent responses.
+- **Agentic workflow:** Uses LangGraph to manage the agent's reasoning and tool execution.
+- **Persistent memory:** Maintains conversation context using LangGraph's SQLite checkpointer.
+- **Calculator tool:** Performs mathematical calculations.
+- **Date and time tool:** Retrieves the current date and time in the Asia/Kolkata timezone.
+- **Web search:** Uses Tavily to retrieve relevant information from the web.
+- **FastAPI backend:** Provides REST API endpoints for chatbot interactions and conversation management.
+- **Streamlit frontend:** Provides a simple interactive chat interface.
+- **Conversation history:** Stores conversations and messages using SQLite and SQLAlchemy.
+- **Conversation management:** Supports creating, switching between, and deleting conversations.
 
-## Tech Stack
+## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Language | Python |
-| LLM | Groq – openai/gpt-oss-120b |
+| Programming Language | Python |
+| LLM | Groq |
 | AI Frameworks | LangChain, LangGraph |
+| Web Search | Tavily |
 | Backend | FastAPI |
 | Frontend | Streamlit |
 | Database | SQLite, SQLAlchemy |
-| Agent Memory | LangGraph SQLite Checkpointer |
-| Web Search | Tavily |
+| Memory | LangGraph SQLite Checkpointer |
+| API Documentation | Swagger UI |
 
 ## Project Structure
 
 ```text
 RoleMind-AI/
-│
 ├── backend/
 │   ├── api.py
 │   ├── database.py
@@ -41,26 +40,21 @@ RoleMind-AI/
 │   ├── langchain_chatbot.py
 │   ├── langgraph_chatbot.py
 │   └── langgraph_agent.py
-│
 ├── frontend/
 │   └── app.py
-│
 ├── data/
-│   ├── rolemind.db
-│   └── rolemind_checkpoints.db
-│
 ├── .env
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Installation and Setup
+## Getting Started
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/RoleMind-AI.git
+git clone https://github.com/yashkalbhor1300/RoleMind-AI.git
 cd RoleMind-AI
 ```
 
@@ -73,7 +67,7 @@ python -m venv venv
 Activate it on Windows:
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+venv\Scripts\activate
 ```
 
 ### 3. Install dependencies
@@ -91,52 +85,52 @@ GROQ_API_KEY=your_groq_api_key
 TAVILY_API_KEY=your_tavily_api_key
 ```
 
-Never upload your `.env` file or expose API keys.
+Get API keys from:
 
-### 5. Start the backend
+- Groq: https://console.groq.com/keys
+- Tavily: https://app.tavily.com/
+
+**Important:** Never commit your `.env` file or share your API keys publicly.
+
+### 5. Run the backend
+
+Open a terminal in the project root:
 
 ```bash
 uvicorn backend.api:app --reload
 ```
 
-Backend:
+Backend: http://127.0.0.1:8000
 
-http://127.0.0.1:8000
+API documentation: http://127.0.0.1:8000/docs
 
-API Documentation:
+### 6. Run the frontend
 
-http://127.0.0.1:8000/docs
-
-### 6. Start the frontend
-
-Open a second terminal:
+Open a second terminal, activate the virtual environment, and run:
 
 ```bash
 streamlit run frontend/app.py
 ```
 
-Frontend:
-
-http://localhost:8501
+Frontend: http://localhost:8501
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | API welcome message |
+| GET | `/` | Root endpoint |
 | GET | `/health` | Backend health check |
-| POST | `/chat` | Send a chat message |
-| GET | `/conversations` | Retrieve conversations |
-| GET | `/conversations/{session_id}/messages` | Retrieve conversation messages |
+| POST | `/chat` | Send a message to the AI agent |
+| GET | `/conversations` | Retrieve conversation history |
+| GET | `/conversations/{session_id}/messages` | Retrieve messages |
 | DELETE | `/conversations/{session_id}` | Delete a conversation |
 
 ## Future Enhancements
 
 - User authentication and account management
-- Document upload and RAG-based question answering
-- More specialized AI agents and tools
-- Deployment with cloud database support
-- Improved conversation export and sharing
+- Support for additional tools and agent workflows
+- Improved response streaming
+- Deployment and production monitoring
 
 ## Author
 
@@ -148,4 +142,4 @@ http://localhost:8501
 
 ---
 
-Developed as an Agentic AI project using Python and modern LLM technologies.
+*Developed as a practical project exploring Agentic AI, LLM integration, tool calling, persistent memory, and full-stack AI application development.*
